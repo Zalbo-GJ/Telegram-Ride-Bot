@@ -1,31 +1,47 @@
-<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/hero-dark.svg">
+  <img src="docs/hero-light.svg" alt="Telegram Ride Bot: A ride-hailing service that runs inside Telegram." width="100%">
+</picture>
 
-# Telegram Ride Bot
+<p align="center">
+  <a href="#-quick-start"><img src="https://img.shields.io/badge/Quick_start-30363d?style=for-the-badge" alt="Quick start"></a>
+  <br>
+  <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python"> <img src="https://img.shields.io/badge/Telegram-26A5E4?style=flat-square&logo=telegram&logoColor=white" alt="Telegram">
+</p>
 
-**A ride-hailing service that runs inside Telegram.**
+<table>
+  <tr>
+    <td width="50%" valign="top">🔐&nbsp; <code>/start</code> registers a user step by step: name, phone and role (passenger or driver)</td>
+    <td width="50%" valign="top">👤&nbsp; <code>/edit_profile</code> updates your details</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">📍&nbsp; <code>/request_ride</code> asks for a pickup location and destination</td>
+    <td width="50%" valign="top">🚗&nbsp; <code>/accept_ride</code> lets drivers pick up an open request with inline buttons</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">⭐&nbsp; Ratings and reviews after each trip</td>
+    <td width="50%" valign="top">🕘&nbsp; <code>/view_ride_history</code> lists past trips</td>
+  </tr>
+</table>
 
-<img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python"> <img src="https://img.shields.io/badge/Telegram-26A5E4?style=flat-square&logo=telegram&logoColor=white" alt="Telegram">
+<details>
+<summary><b>🧭 How it works</b></summary>
 
-</div>
+```mermaid
+flowchart LR
+  P([Passenger]) --> T[Telegram]
+  D([Driver]) --> T
+  T -->|webhook| W[aiohttp server]
+  W --> B[aiogram 3 router<br/>FSM states]
+  B --> J[(JSON files)]
+```
 
-<br>
+</details>
 
-<p align="center"><img src="docs/banner.png" alt="Banner listing the bot commands" width="900"></p>
+<a id="-quick-start"></a>
 
-## About
-
-Passengers and drivers register with the bot, passengers request rides with a pickup point and destination, and drivers accept them. After the trip, users rate and review each other. Conversations are built as finite-state flows with aiogram 3, and the bot receives updates through an aiohttp webhook server.
-
-## Features
-
-- `/start` registers a user step by step: name, phone and role (passenger or driver)
-- `/edit_profile` updates your details
-- `/request_ride` asks for a pickup location and destination
-- `/accept_ride` lets drivers pick up an open request with inline buttons
-- Ratings and reviews after each trip
-- `/view_ride_history` lists past trips
-
-## Run it locally
+<details>
+<summary><b>🚀 Quick start</b></summary>
 
 ```bash
 git clone https://github.com/Zalbo-GJ/Telegram-Ride-Bot.git
@@ -39,7 +55,10 @@ Get a bot token from [@BotFather](https://t.me/BotFather), then set `TOKEN`, `BA
 python main.py
 ```
 
-## Tech stack
+</details>
+
+<details>
+<summary><b>🧰 Tech stack</b></summary>
 
 | Layer | Tools |
 | --- | --- |
@@ -48,6 +67,6 @@ python main.py
 | Server | aiohttp webhook |
 | Storage | JSON files |
 
----
+</details>
 
-<sub>Built by <a href="https://github.com/Zalbo-GJ">Zalbo</a>.</sub>
+<p align="right"><sub>Made by <a href="https://github.com/Zalbo-GJ">Zalbo</a> · more projects on my profile</sub></p>
