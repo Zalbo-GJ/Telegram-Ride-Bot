@@ -1,0 +1,7 @@
+.env
+__pycache__/
+bin/
+lib64/
+lib/
+include/
+pyvenv.cfg

@@ -49,7 +49,7 @@ cd Telegram-Ride-Bot
 pip install aiogram aiohttp
 ```
 
-Get a bot token from [@BotFather](https://t.me/BotFather), then set `TOKEN`, `BASE_WEBHOOK_URL` and `WEBHOOK_PATH` in `config.py`. The webhook URL must be public HTTPS; for local testing you can use a tunnel such as ngrok.
+Get a bot token from [@BotFather](https://t.me/BotFather), then copy `.env.example` to `.env` and set `TOKEN` and `BASE_WEBHOOK_URL` (export them before running). The webhook URL must be public HTTPS; for local testing you can use a tunnel such as ngrok.
 
 ```bash
 python main.py

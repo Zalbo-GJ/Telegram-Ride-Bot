@@ -1,5 +1,7 @@
-TOKEN = '6986797471:AAEuWJLbxu7cx9nkYaQgy7oYBsYC9aJs_n0'
+import os
+
+TOKEN = os.environ["TOKEN"]
 WEB_SERVER_HOST = "127.0.0.1"
 WEB_SERVER_PORT = 8082
 WEBHOOK_PATH = f"/{TOKEN}"
-BASE_WEBHOOK_URL = "https://fe2c-196-191-61-136.ngrok.io"
+BASE_WEBHOOK_URL = os.environ.get("BASE_WEBHOOK_URL", "")
